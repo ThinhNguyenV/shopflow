@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shopflow"
+version = "0.1.0"
+description = "Training e-commerce backend built with FastAPI."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.116.0",
+    "psycopg[binary]>=3.2.0",
+    "pydantic-settings>=2.10.0",
+    "pytest>=8.4.0",
+    "redis>=6.2.0",
+    "sqlalchemy>=2.0.0",
+    "uvicorn[standard]>=0.35.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
