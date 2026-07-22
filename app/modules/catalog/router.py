@@ -1,7 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+﻿from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.orm import Session
 
 from app.core.db import get_db
+from app.modules.auth.dependencies import require_admin
+from app.modules.auth.models import User
 from app.modules.catalog.repository import ProductRepository
 from app.modules.catalog.schemas import ProductCreate, ProductRead, ProductUpdate
 from app.modules.catalog.service import ProductNotFoundError, ProductService
@@ -23,7 +25,9 @@ def list_products(service: ProductService = Depends(get_product_service)):
 def create_product(
     product_in: ProductCreate,
     service: ProductService = Depends(get_product_service),
+    admin: User = Depends(require_admin),
 ):
+    _ = admin
     return service.create_product(product_in)
 
 
@@ -43,7 +47,9 @@ def update_product(
     product_id: int,
     product_in: ProductUpdate,
     service: ProductService = Depends(get_product_service),
+    admin: User = Depends(require_admin),
 ):
+    _ = admin
     try:
         return service.update_product(product_id, product_in)
     except ProductNotFoundError as exc:
@@ -54,7 +60,9 @@ def update_product(
 def delete_product(
     product_id: int,
     service: ProductService = Depends(get_product_service),
+    admin: User = Depends(require_admin),
 ):
+    _ = admin
     try:
         service.delete_product(product_id)
     except ProductNotFoundError as exc:
